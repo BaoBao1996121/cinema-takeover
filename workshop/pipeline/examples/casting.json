@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "roles": [
+    {
+      "id": "sampleglasses",
+      "title": "戴眼镜的乘员",
+      "appearance": {
+        "cut": "crop",
+        "gear_side": 1,
+        "wardrobe": "flight",
+        "collar_drop": 3.87,
+        "eyewear": "silver",
+        "hair_tint": "sand",
+        "lighting": "cabin-left"
+      },
+      "shots": [
+        {
+          "k": 44,
+          "target": [
+            296,
+            232,
+            352
+          ],
+          "angles": [
+            71,
+            -1,
+            0
+          ],
+          "distance": 428
+        },
+        {
+          "k": 46,
+          "target": [
+            308,
+            260,
+            368
+          ],
+          "angles": [
+            71,
+            -1,
+            0
+          ],
+          "distance": 426
+        },
+        {
+          "k": 48,
+          "target": [
+            328,
+            244,
+            340
+          ],
+          "angles": [
+            -2,
+            2,
+            0
+          ],
+          "distance": 644
+        }
+      ]
+    },
+    {
+      "id": "samplevest",
+      "title": "穿红色救生衣的乘员",
+      "appearance": {
+        "cut": "crop",
+        "gear_side": 1,
+        "wardrobe": "flotation",
+        "lighting": "cabin-right"
+      },
+      "shots": [
+        {
+          "k": 39,
+          "target": [
+            1528,
+            192,
+            308
+          ],
+          "angles": [
+            0,
+            3,
+            0.12
+          ],
+          "distance": 729
+        },
+        {
+          "k": 43,
+          "target": [
+            1252,
+            284,
+            540
+          ],
+          "angles": [
+            -53,
+            7,
+            1.3
+          ],
+          "distance": 196
+        },
+        {
+          "k": 45,
+          "target": [
+            1180,
+            288,
+            516
+          ],
+          "angles": [
+            -50,
+            4,
+            0.4
+          ],
+          "distance": 202
+        }
+      ]
+    }
+  ]
+}

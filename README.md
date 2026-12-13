@@ -34,6 +34,7 @@
 - [运镜](src/route.js) 和 [接管逻辑](src/showcase.js) 控制观察位置与剧情时间。
 - [原片解码](src/reel.js) 和 [小窗控制](src/monitor.js) 负责预读、同步、移动和缩放。
 - [资源清单](src/edition.json) 记录素材指纹、镜头和帧映射。[着色器](src/shaders) 分别处理升空、港区和机舱。
+- [制作代码](workshop/) 包含镜头标定、角色表演、材质和宣传片制作脚本，可从[制作路线](workshop/README.md)开始阅读。
 - [可部署站点](docs/) 包含相对路径资源。素材加载后校验 SHA-256，缓存可用时按站点路径复用。
 
 ## 本地运行与构建
@@ -57,6 +58,8 @@ python tools/build.py --standalone --check
 python -m pip install numpy playwright
 python tests/interactive.py chrome
 ```
+
+运行 `python tests/site.py` 还可以用 Edge 测试分包下载、断网刷新、预告接手和继续播放。
 
 ## 许可与来源
 

@@ -1,0 +1,95 @@
+{
+  "id": "crew03",
+  "title": "左侧的乘员",
+  "tier": "hero",
+  "appearance": {
+    "cut": "coils",
+    "gear_side": 1,
+    "wardrobe": "flight",
+    "lighting": "cabin-center"
+  },
+  "shots": [
+    {
+      "shot": 39,
+      "window": [
+        87,
+        48,
+        80
+      ],
+      "angles": [
+        0,
+        3,
+        0.12
+      ],
+      "distance": 729,
+      "pins": [
+        {
+          "interval": [
+            29791,
+            29886
+          ],
+          "frame": 29840,
+          "nose": [
+            291.0,
+            190.0
+          ],
+          "eye": [
+            319.0,
+            170.0
+          ],
+          "receiver": [
+            366.5,
+            188.0
+          ],
+          "chin": [
+            312.0,
+            250.0
+          ],
+          "jaw": 0.225
+        }
+      ]
+    },
+    {
+      "shot": 48,
+      "window": [
+        275,
+        51,
+        88
+      ],
+      "angles": [
+        -1,
+        3,
+        0.3
+      ],
+      "distance": 644
+    },
+    {
+      "shot": 50,
+      "window": [
+        83,
+        48,
+        83
+      ],
+      "angles": [
+        0,
+        3,
+        0.1
+      ],
+      "distance": 731
+    },
+    {
+      "shot": 77,
+      "window": [
+        299,
+        36,
+        145
+      ],
+      "angles": [
+        40,
+        0,
+        -2.7
+      ],
+      "distance": 228
+    }
+  ]
+}

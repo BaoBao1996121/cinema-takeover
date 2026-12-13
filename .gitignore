@@ -10,3 +10,7 @@ build/
 *.wav
 .DS_Store
 Thumbs.db
+workshop/asset/
+workshop/outputs/
+workshop/evidence/
+workshop/web/promo/trailer/

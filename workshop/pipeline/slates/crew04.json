@@ -1,0 +1,11 @@
+{
+  "id":"crew04",
+  "title":"戴眼镜的乘员",
+  "tier":"hero",
+  "appearance":{"cut":"crop","gear_side":1,"wardrobe":"flight","eyewear":"silver","hair_tint":"sand","lighting":"cabin-left"},
+  "shots":[
+    {"shot":44,"window":[74,58,88],"angles":[71,-1,0],"distance":428},
+    {"shot":46,"window":[77,65,92],"angles":[71,-1,0],"distance":426},
+    {"shot":48,"window":[82,61,85],"angles":[-2,2,0],"distance":644}
+  ]
+}

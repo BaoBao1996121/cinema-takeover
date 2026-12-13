@@ -1,0 +1,111 @@
+/* The sync control stays in the same place even when the free camera tools are absent. */
+#monitor{height:40px;gap:8px;padding:0 13px;font-size:14px;font-weight:500;color:#defff8;background:#0d2528e8;border:1px solid #90ebd666;border-radius:9px;flex:none}
+#monitor svg{width:19px;height:19px;color:var(--mint)}
+#monitor kbd{color:#c1e0dc;font-size:11px}
+#monitor[aria-pressed=true]{border-color:var(--mint);background:#18433eee;color:#a8ffeb}
+#monitor[aria-pressed=true] kbd{color:var(--mint);border-color:#90ebd675}
+#top header>*,#nav{transition:opacity .22s}
+.quiet:not(.no-ui):not(.starting) #top{opacity:1;background:none}
+.quiet #top header>:not(#monitor),.quiet #nav{opacity:0}
+.quiet:not(.no-ui):not(.starting) #monitor{pointer-events:auto!important;opacity:.78}
+.quiet.comparing:not(.no-ui):not(.starting) #monitor{pointer-events:none!important;opacity:0}
+#monitorPanel{
+  --refHead:34px;--safeTop:env(safe-area-inset-top,0px);--safeBottom:env(safe-area-inset-bottom,0px);
+  --safeLeft:env(safe-area-inset-left,0px);--safeRight:env(safe-area-inset-right,0px);
+  position:absolute;z-index:4;top:0;left:0;box-sizing:content-box;
+  color:#e9f9f6;background:#071216;touch-action:none;user-select:none;
+  border-radius:9px;box-shadow:0 0 0 1px #c5fff661,0 8px 28px #0007;
+  cursor:grab;isolation:isolate;container-type:inline-size;
+}
+#monitorPanel *{touch-action:none}
+#monitorPanel[data-motion]{box-shadow:0 0 0 2px var(--mint),0 12px 31px #0009}
+#refBar{height:var(--refHead);background:#0a161bee;border-radius:9px 9px 0 0;display:flex;align-items:center;gap:9px;padding:0 4px 0 11px;white-space:nowrap}
+.refLabel{display:inline-flex;gap:7px;align-items:center;letter-spacing:.035em;font-size:12px;font-weight:500}
+.refLabel i{display:inline-block;flex:none;width:6px;height:6px;background:var(--mint);border-radius:50%;box-shadow:0 0 7px #83dfda50}
+#refTime{font:12px var(--mono);color:var(--mint);font-variant-numeric:tabular-nums}
+#refTools{display:flex;margin-left:auto;gap:1px;align-items:center}
+#refTools button{width:28px;height:28px;flex:none;color:#d3e1e3;border-radius:5px}
+#refTools button svg{width:17px;height:17px}
+#refClose svg{width:18px;height:18px}
+#reference{display:block;position:relative;width:100%;aspect-ratio:1920/692;background:#071216;cursor:grab;border-radius:0 0 9px 9px;overflow:hidden}
+#refStatus{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#cadddc;font:12px system-ui,sans-serif;background:#0c191e}
+#refStatus[hidden]{display:none}
+#refImage{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#refGrip,#refLeft{position:absolute;z-index:1;bottom:0;right:0;width:29px;height:29px;cursor:nwse-resize;display:grid;place-items:end;border-radius:0 0 9px 0;background:linear-gradient(135deg,transparent 35%,#031216bb)}
+#refGrip svg,#refLeft svg{width:22px;height:22px;stroke:#fff;stroke-width:2;filter:drop-shadow(0 1px 1px #021618)}
+#refLeft{left:0;right:auto;cursor:nesw-resize;transform:scaleX(-1)}
+#monitorPanel[data-motion=move],#monitorPanel[data-motion=move] #reference{cursor:grabbing}
+#monitorPanel[data-motion=scale],#monitorPanel[data-motion=scale] #reference{cursor:nwse-resize}
+#monitorPanel[data-motion=left],#monitorPanel[data-motion=left] #reference{cursor:nesw-resize}
+.comparing .portrait-tip{display:none}
+#monitorPanel:focus-within{outline-offset:2px}
+@container (max-width:290px){
+ #refTime{display:none}
+ #refBar{gap:4px}
+}
+@container (max-width:201px){
+ #refLess,#refMore{display:none}
+}
+@media(pointer:coarse){
+ @container (max-width:225px){
+  #refLess,#refMore{display:none}
+ }
+}
+@media(hover:hover){
+ #monitor:hover{background:#205450;color:white;border-color:var(--mint)}
+ #monitorPanel:hover{box-shadow:0 0 0 1px var(--mint),0 8px 28px #0007}
+ #refTools button:hover{background:#aaeae529;color:white}
+ #refTools #refClose:hover{background:#dc5946;color:white}
+ #refGrip:hover svg,#refLeft:hover svg{stroke:var(--mint)}
+}
+@media(pointer:coarse){
+ #monitorPanel{--refHead:40px}
+ #refBar{gap:7px}
+ #refTools button{height:36px;width:34px}
+ #refGrip,#refLeft{width:34px;height:34px}
+ #refGrip svg,#refLeft svg{width:25px;height:25px}
+ #monitor{min-height:38px}
+ #monitor kbd{display:none}
+}
+@media(max-width:1120px){
+ #top header{gap:12px}
+ #connect{max-width:100px;overflow:hidden;text-overflow:ellipsis}
+ #monitor kbd{display:none}
+}
+@media(max-width:898px){
+ #connect{display:none}
+}
+@media(max-width:760px),(max-height:500px){
+ #top header{gap:8px}
+ #monitor{gap:5px;height:35px;font-size:12px;padding:0 10px;border-radius:7px}
+ #monitor svg{width:16px;height:16px}
+}
+@media(max-width:498px){
+ #top header{gap:6px}
+ #monitor{padding:0 7px}
+ #showcase{height:34px;flex:none;padding:0 6px}
+ .brand svg,#showcase svg{display:none}
+ #modes button{padding:0 6px}
+ #help{width:27px}
+}
+@media(max-width:419px){
+ #monitor svg{display:none}
+ #top header{gap:5px}
+ #modes button{letter-spacing:0;padding:0 5px}
+ #top{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+}
+@media(max-width:374px){
+ .brand{display:none}
+}
+@media(max-width:349px){
+ #showcase span{display:none}
+ #showcase svg{display:block}
+ #showcase{width:31px;padding:0}
+ #top header{gap:4px}
+ #monitor{padding:0 5px}
+}
+@media(max-width:295px){
+ #showcase{display:none}
+ #help{width:24px}
+ #modes button{padding:0 3px}
+}
