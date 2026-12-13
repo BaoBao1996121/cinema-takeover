@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bin binary
+*.webp binary
+*.jpg binary
+*.png binary
+*.mp3 binary
+docs/index.html -text linguist-generated=true
+docs/sw.js -text linguist-generated=true

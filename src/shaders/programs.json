@@ -1,0 +1,32 @@
+{
+  "orbit": [
+    "lift",
+    "depth",
+    "mill",
+    "cinder",
+    "firmament",
+    "glide",
+    "aerial",
+    "fog",
+    "exposure",
+    "optical"
+  ],
+  "port": [
+    "density",
+    "scatter",
+    "land",
+    "dockdepth",
+    "motor",
+    "motordepth"
+  ],
+  "room": [
+    "face",
+    "hair",
+    "suit",
+    "castdepth",
+    "cabin",
+    "ambience",
+    "glass",
+    "gather"
+  ]
+}

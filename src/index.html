@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06090b">
+<meta name="description" content="从电影机位出发，随时接管镜头，自由探索太空电梯。浏览器实时三维体验。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23081115'/%3E%3Cpath d='M9 33L19 12m10 0l10 21M24 4v40M14 20h20v8H14z' stroke='%238ce6d5' stroke-width='2.8' fill='%23081115'/%3E%3C/svg%3E">
+<!--SOCIAL-->
+<title>太空电梯 · astra6.3 体验作品</title>
+<style>/*STYLE*/</style>
+</head>
+<body class="starting">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="1.8"/><path d="M6 6v12m12-12v12M3 10h3m12 0h3M3 14h3m12 0h3"/></symbol>
+<symbol id="i-free" viewBox="0 0 24 24"><path d="m20 4-6.9 16.4-2.6-7L3.6 11Z"/></symbol>
+<symbol id="i-pip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><rect x="11" y="11" width="8" height="6" rx=".8" stroke="none" fill="currentColor"/><path d="M5.5 7.5h3"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1.9 7.3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.4 4.5a1 1 0 0 1 1.5-.9l13 7.5a1 1 0 0 1 0 1.8l-13 7.5a1 1 0 0 1-1.5-.9Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4.1" stroke-linecap="round" d="M7.5 5.5v13m9-13v13"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5.7 5.4 15 12l-9.3 6.6Z" fill="currentColor"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM15.5 8.5q3 3.5 0 7m3-10.1q6 6.6 0 13.2"/></symbol>
+<symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.65 2.65 0 1 1 4.4 2.1c-1.1.8-1.8 1.1-1.8 2.5m0 3v.1"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M4 8h4V4m12 4h-4V4M4 16h4v4m12-4h-4v4"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M18 2.9 21 6l-3 3M3 10V9a3 3 0 0 1 3-3h14.8M6 21l-3-3 3-3m15-1v1a3 3 0 0 1-3 3H3"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="i-rise" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1m-1 6h1m-1 6h1"/></symbol>
+</svg>
+<section id="premiere" aria-labelledby="premiereTitle">
+  <div class="reel-picture"></div>
+  <div class="reel-brand"><strong>astra6.3</strong><i></i><span>体验作品</span></div>
+  <div class="reel-actions">
+    <h1 id="premiereTitle">太空电梯</h1>
+    <p class="hint-keys">预告片播放时，按 <kbd>Tab</kbd> 接管镜头。</p>
+    <p class="hint-touch">播放途中，轻点「点此接管」自由漫游。</p>
+    <div class="reel-enter">
+      <button id="reelPlay" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.6 20 12 6 20.4Z" fill="currentColor"/></svg><span>正在载入场景</span></button>
+      <button id="reelRoam" type="button" disabled><svg><use href="#i-free"/></svg>直接漫游</button>
+    </div>
+  </div>
+  <footer><span>《流浪地球2》片段及原声</span><i>·</i><span>非官方互动演示</span></footer>
+</section>
+
+<main id="app" inert>
+  <div id="picture">
+    <canvas id="world" aria-label="实时三维场景，拖动可接管机位"></canvas>
+    <div id="loading">
+      <div class="intro">
+        <span class="label">astra6.3 &nbsp;/&nbsp; 太空电梯 · 互动版</span>
+        <h1>太空电梯</h1>
+        <div class="loadline"><i id="meter"></i></div>
+        <div class="info"><b id="step">正在准备三维场景</b><span id="percent"></span></div>
+      </div>
+    </div>
+    <div id="cc"><span id="zh"></span><span id="en"></span></div>
+    <div id="countdown" hidden><strong>距空间站坠毁<br>还剩</strong><b>35</b><strong>分钟</strong></div>
+  </div>
+  <div id="top" class="chrome">
+    <header>
+      <div class="brand"><strong>astra6.3</strong></div>
+      <span class="divider"></span><span class="work">太空电梯</span>
+      <button id="showcase" class="action" aria-label="原声预告" title="跟随预告片运镜，随时接手  T" hidden><svg><use href="#i-play"/></svg><span>原声预告</span></button>
+      <span id="connect" hidden></span>
+      <div id="modes">
+        <button id="film" aria-pressed="true" title="回到当前电影机位"><svg><use href="#i-film"/></svg>电影机位</button>
+        <button id="free" aria-pressed="false" title="从此刻接管机位"><svg><use href="#i-free"/></svg>自由漫游</button>
+        <kbd>Tab</kbd>
+      </div>
+      <button id="monitor" title="打开原片对比  V" aria-label="原片对比" aria-pressed="false" aria-controls="monitorPanel" aria-keyshortcuts="V"><svg aria-hidden="true"><use href="#i-pip"/></svg><span>原片对比</span><kbd>V</kbd></button>
+      <button class="icon" id="help" title="操作说明  ?" aria-label="操作说明"><svg><use href="#i-help"/></svg></button>
+    </header>
+    <div id="nav">
+      <div id="presets" aria-label="快速机位"></div>
+      <button id="anchor" class="tag">随舱飞行</button>
+      <button id="look" class="tag" title="看向主体 C">看向主体</button>
+    </div>
+  </div>
+  <section class="chrome" id="bottom" aria-label="放映控制">
+    <div class="captionbar">
+      <div class="slate"><span id="shotNo"></span><span id="shotName"></span></div>
+      <button id="jump" class="action" title="直接换到立体观察机位"><svg><use href="#i-free"/></svg><span>飞到舱侧</span></button>
+    </div>
+    <div id="seekbar" role="slider" aria-label="放映进度" aria-valuemin="0" aria-valuenow="0" tabindex="0">
+      <div class="rails" id="rails"></div><div id="guidedLine"><i></i></div>
+      <div id="pin"></div><span id="probe" hidden></span>
+    </div>
+    <div id="transport">
+      <button class="icon main" id="play" aria-label="播放或暂停" title="播放或暂停  空格"><svg><use href="#i-pause"/></svg></button>
+      <button class="icon" id="next" aria-label="下一镜" title="下一镜  ↓"><svg><use href="#i-next"/></svg></button>
+      <button class="icon" id="volume" aria-pressed="false" aria-label="声音" title="打开声音  M"><svg><use href="#i-muted"/></svg></button>
+      <div class="timer"><b id="elapsed">00:00</b><span>/</span><span id="duration"></span></div>
+      <span class="spacer"></span>
+      <span id="hint"><kbd>Tab</kbd><span id="hintText">接管镜头</span></span>
+      <span class="spacer"></span>
+      <button class="small" id="speed" title="播放速度">1×</button>
+      <button class="small" id="quality" title="画质">自动</button>
+      <button class="small" id="sub" title="字幕  B">中英</button>
+      <button class="icon wide" id="loop" aria-pressed="false" aria-label="单镜循环" title="单镜循环  L"><svg><use href="#i-loop"/></svg></button>
+      <button class="icon wide" id="photo" aria-label="保存画面" title="保存画面  P"><svg><use href="#i-cam"/></svg></button>
+      <button class="icon" id="expand" aria-label="全屏" title="全屏  F"><svg><use href="#i-full"/></svg></button>
+    </div>
+  </section>
+  <p class="portrait-tip">横过手机，视野会更宽</p>
+  <button id="handover" hidden><i></i> <span>随时接管</span><kbd>Tab</kbd></button>
+  <aside id="monitorPanel" aria-label="电影原片对比小窗" hidden>
+    <div id="refBar" title="拖动小窗 · 双击此处复位">
+      <span class="refLabel"><i></i><span id="refName">电影原片</span></span>
+      <b id="refTime"></b>
+      <div id="refTools">
+        <button id="refLess" title="缩小" aria-label="缩小小窗"><svg><use href="#i-minus"/></svg></button>
+        <button id="refMore" title="放大" aria-label="放大小窗"><svg><use href="#i-plus"/></svg></button>
+        <button id="refReset" title="恢复默认大小和位置" aria-label="小窗复位"><svg><use href="#i-reset"/></svg></button>
+        <button id="refClose" title="关闭原片对比  V" aria-label="关闭原片对比"><svg><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <button id="reference" aria-label="电影原片" aria-describedby="refHelp">
+      <canvas id="refImage" width="1" height="1"></canvas>
+      <span id="refStatus" hidden>正在同步原片</span>
+    </button>
+    <span id="refHelp" hidden>拖动画面移动。滚轮、双指或拖动边角可等比缩放。漫游时单击画面返回电影。</span>
+    <div id="refGrip" title="拖动等比缩放" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="m6 18 12-12m-6 12 6-6"/></svg></div>
+    <div id="refLeft" title="拖动等比缩放" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="m6 18 12-12m-6 12 6-6"/></svg></div>
+  </aside>
+  <aside id="toast" role="status" hidden></aside>
+  <aside id="metrics" hidden></aside>
+  <div id="touch">
+    <div id="stick" aria-label="移动摇杆"><i></i></div>
+    <div id="elev"><button id="rise" class="icon" aria-label="上升"><svg><use href="#i-rise"/></svg></button>
+    <button id="sink" class="icon reversed" aria-label="下降"><svg><use href="#i-rise"/></svg></button></div>
+  </div>
+  <div id="failure" hidden>
+    <h2 id="errTitle">载入未完成</h2><p id="errMessage"></p>
+    <button id="retry">重新载入</button>
+  </div>
+  <dialog id="manual">
+    <div class="sheet">
+      <div class="sheet-title"><h2>拿起镜头</h2><button class="icon" id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+      <p>按空格暂停，按 <kbd>2</kbd> 飞到舱侧。按住右键拖动，绕到电梯背面。再按空格继续剧情，按 <kbd>Tab</kbd> 随时返回。</p>
+      <p>在电影机位和自由漫游中都能按 <kbd>V</kbd> 或点「原片对比」，小窗会同步播放对应的电影原片。拖动小窗可移动，用滚轮、双指或拖动下角等比缩放。点复位图标可恢复大小和位置。漫游时轻点小窗画面即可返回电影。</p>
+      <p id="tourGuide" hidden>按 <kbd>T</kbd> 进入带配乐的实时演示。中途拖动或按 <kbd>Tab</kbd> 即可从眼前的位置接手，之后再按 <kbd>Tab</kbd> 回到剧情。</p>
+      <div class="keygrid">
+        <div><kbd>Tab</kbd> 接管或返回</div><div><kbd>空格</kbd> 暂停或播放</div>
+        <div><kbd>WASD</kbd> 前后左右</div><div><kbd>E</kbd> <kbd>Q</kbd> 上升和下降</div>
+        <div><kbd>Shift</kbd> 加速</div><div><kbd>Z</kbd> 慢移</div>
+        <div><kbd>左拖</kbd> 转头</div><div><kbd>右拖</kbd> 绕主体</div>
+        <div><kbd>滚轮</kbd> 推近拉远</div><div><kbd>Ctrl</kbd> 滚轮变焦</div>
+        <div><kbd>1–6</kbd> 快速机位</div><div><kbd>C</kbd> 看向主体</div>
+        <div><kbd>G</kbd> 随舱或定点</div><div><kbd>L</kbd> 循环当前镜头</div>
+        <div><kbd>← →</kbd> 逐帧</div><div><kbd>↑ ↓</kbd> 跳镜</div>
+        <div><kbd>M</kbd> 声音</div><div><kbd>B</kbd> 字幕</div>
+        <div><kbd>H</kbd> 隐藏界面</div><div><kbd>P</kbd> 保存画面</div>
+        <div><kbd>F</kbd> 全屏</div><div><kbd>I</kbd> 性能信息</div>
+        <div><kbd>V</kbd> 原片对比</div><div><kbd>Esc</kbd> 返回电影</div>
+      </div>
+      <p class="touchhelp">触屏可用左下摇杆移动、单指转头、双指拉近或环绕，右侧箭头升降。</p>
+      <div class="tools"><button id="loopAlt">单镜循环</button><button id="snapAlt">保存画面</button><button id="statsAlt">性能信息</button></div>
+      <div class="fineprint">astra6.3 · 太空电梯 · 互动版 &nbsp; / &nbsp; 非官方互动演示<br>
+      小窗、原声和部分材质取自《流浪地球2》。镜头外的空间和人物细节由三维模型补全。</div>
+      <div id="receipt"></div>
+    </div>
+  </dialog>
+</main>
+<!--EMBED-->
+<script>
+/*PLAYER*/
+</script>
+</body>
+</html>

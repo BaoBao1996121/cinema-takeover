@@ -1,0 +1,44 @@
+太空电梯 · astra6.3 体验作品
+非官方三维技术演示。作品包含《流浪地球2》的片段、原声及从片段中提取的部分外观资料。
+电影画面、声音、角色和相关第三方素材的权利归各自权利人。原创代码的许可不授予这些素材的再分发权。
+主画面由浏览器实时生成。对照窗按帧显示 12 个原片片段，剧情主线长 35.25 秒。
+镜头以外的结构及表演细节含推断。与电影出品方无隶属或背书关系。
+
+Space Elevator is an unofficial interactive demonstration. It contains short extracts,
+audio and visual references from The Wandering Earth II. The code license applies
+only to original software. It does not grant rights to the film, its characters,
+recordings, likenesses, artwork, adapted assets or the trailer. These remain subject
+to the rights of their respective owners. No endorsement is implied.
+
+The following upstream notice concerns the face geometry component only.
+The comparison footage in the final viewer is a separate set of assets.
+
+In-frame | Rider 01
+Local reconstruction test. The supplied film is the source of observed
+appearance (small wardrobe, face and hair swatches, measured landmarks).
+It is not included as a video stream or a renderable plate.
+
+The facial base topology and UVs are derived from MediaPipe's
+canonical_face_model.obj. Source and license:
+https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj
+Copyright The MediaPipe Authors. Apache License, Version 2.0.
+See LICENSE-MediaPipe.txt in this directory.
+SHA-256 (unmodified source):
+8bac80443397e113f41a8b565ea72c59390bc031d9defab289dba7bc0c54e618
+Modifications include subject-specific multi-view geometry, subdivision,
+facial texture coordinates in a new atlas, a skull, neck, ears, hair and a
+communication earpiece. The costume, restraint, chair and bouquet were
+built separately. The license cited here applies to the MediaPipe
+components and does not extend to the contents of the supplied film.
+
+The expression rig opens three apertures, adds eyelids, ocular surfaces
+and oral geometry, and drives the pose and shape channels per shot. Six
+short PCM extracts are generated locally for original dialogue playback.
+The movie and the voice recording remain distinct from the topology
+license above. For local demonstration with the supplied material.
+
+The optional skin and aperture charts store time-varying material samples.
+The observation atlas blends bounded detail from other training views by
+head-relative angle. It contains neither full shots nor complete camera
+images. The dynamic material may contain observations from frames held
+out of static shape calibration. The held-out score uses 3D landmarks only.
